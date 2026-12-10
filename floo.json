@@ -1,0 +1,12 @@
+{
+  "buildCommand": "npm run build",
+  "installCommand": "npm ci --ignore-scripts",
+  "outputDirectory": "dist/web",
+  "entry": "floo/entry.mjs",
+  "env": [
+    "CLARA_REPO",
+    "GITHUB_CLIENT_ID",
+    "GITHUB_CLIENT_SECRET",
+    "CLARA_SECRET"
+  ]
+}

@@ -31,6 +31,24 @@ export default { fetch: hostedHandler(process.env, { web: './dist/web' }) };
 
 `web` makes the handler serve the web app too, for a host that does not serve static files.
 
+## Deploying it on Floo
+
+Floo is one such host. It runs production web apps for agents, with hosting, Postgres,
+auth, scheduled jobs and storage, managed through its MCP server and API. Floo offers a
+7-day free trial.
+
+The repository has what Floo needs: `floo.json`, which sets the same build and install
+commands as `vercel.json` and names the entry, and `floo/entry.mjs`, which hands every
+request to the built handler in `dist/hosted.js` and serves the web app from `dist/web`
+through it, as the snippet above does.
+
+1. Create a GitHub OAuth app, as in the Vercel steps. Set its callback URL to
+   `https://<your-deployment>/api/auth/callback`.
+2. Create the app on Floo, from your agent through the Floo MCP server
+   (`https://api.getfloo.com/mcp`) or the Floo API, pointing it at this repository.
+3. Set the environment variables below (`CLARA_REPO`, `GITHUB_CLIENT_ID`,
+   `GITHUB_CLIENT_SECRET` and `CLARA_SECRET` are the ones `floo.json` names), then deploy.
+
 ## Settings
 
 | Variable | Needed | What it is |
